@@ -224,5 +224,5 @@ const registerStude = async (req , res)=>{
 
   res.status(201).json ({
     success : onkeydown, 
-    massage : "send Successfylly"
+    massage : "send Successfyll"
   })
