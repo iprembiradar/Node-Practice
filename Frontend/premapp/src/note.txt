@@ -1,0 +1,45 @@
+import React, { useEffect, useState } from "react";
+
+function UseEffect() {
+  const [user, setUser] = useState([]);
+//   const [error, setError] = useState("");
+
+  useEffect(() => {
+
+      fetch("https://fakestoreapi.com/products")
+      .then((data)=> data.json() )
+      .then((e)=> setUser(e) )
+
+
+    
+    // async function saved() {
+    //   try {
+    //     let data = await fetch("https://fakestoreapi.com/products");
+    //     console.log(data);
+
+    //     let newData = await data.json();
+    //     console.log(newData);
+
+    //     setUser(newData);
+    //   } catch {
+    //     setError(" this is error ");
+    //   }
+    // }
+    // saved();
+  }, []);
+
+  return (
+    <div>
+        
+      {user.map((ele, index) => (
+        <div>
+          <li>{ele.id}</li>
+          <li>{ele.title}</li>
+          <li>{ele.price}</li>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default UseEffect;
