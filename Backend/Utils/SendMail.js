@@ -1,110 +1,176 @@
 
+// import nodemailer from "nodemailer";
+
+// const transporter = nodemailer.createTransport({
+//   host: "smtp.gmail.com",
+//   port: 465,
+//   secure: true, // true for 465
+//   auth: {
+//     user: "premrb@gmail.com",
+//     pass: "gdrcgynwsohuatdh"
+//   }
+// });
+
+// const mailOptions = {
+//   from: "premrb@gmail.com",
+//   to: "prem.biradar2001@gmail.com",
+//   subject: "Hello Sayli",
+//   text: "Hello, my name is Prem"
+// };
+
+// transporter.sendMail(mailOptions)
+//   .then(info => {
+//     console.log("Email sent:", info.response);
+//   })
+//   .catch(err => {
+//     console.log("Error:", err);
+//   });
+
+
+
+
+// import nodemailer from "nodemailer";
+// import dotenv from "dotenv";
+
+// dotenv.config();
+
+// const mailsender = nodemailer.createTransport({
+//   service: "gmail",
+//   auth: {
+//     user: process.env.EMAIL_USER,
+//     pass: process.env.EMAIL_PASS,
+//   },
+// });
+
+// function generateOTP() {
+//   return Math.floor(1000 + Math.random() * 9000);
+// }
+
+// const otp = generateOTP();
+
+
+//  const allmails = [ 
+
+//   // "prem.biradar2001@gmail.com",
+//   // "sahilkazi0023@gmail.com",
+//   // "sanikakamble934@gmail.com",
+//   //  "sayalijankar239@gmail.com",
+//   // "meghaug1998@gmail.com",
+//   // "maheboobdhone05@gmail.com",
+//   // "anantsahu21456@gmail.com",
+//   // "rohinirajole03@gmail.com",
+//   // "vishwadipbadale777@gmail.com"
+//   " suraju025@gmail.com"
+  
+//  ]
+
+// const mailprem = {
+//   from: process.env.EMAIL_USER,
+//   to: allmails,
+//   subject: "Educational",
+//   text: ` Your OTP is: ${otp}`
+// };
+
+// mailsender.sendMail(mailprem, (err, info) => {
+//   if (err) {
+//     console.log("❌ Error:", err);
+//   } else {
+//     console.log("✅ Mail sent successfully");
+//     console.log(info.response);
+//   }
+// });
+
+
+
+
+
 import nodemailer from 'nodemailer'
 import dotenv from 'dotenv'
+import path from 'path'
+
+dotenv.config({
+  path: path.resolve("../.env")   // backend/.env
+});
+// import { info } from 'console'
+// import { text } from 'stream/consumers'
 
 dotenv.config()
 
 const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user:process.env.EMAIL_USER,
-        pass:process.env.EMAIL_PASS
-    }
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS
+  }
 })
 
+const recipients = [
+  "prem.biradar2001@gmail.com",
+  "sahilkazi0023@gmail.com",
+  "sanikakamble934@gmail.com",
+   "sayalijankar239@gmail.com",
+  "meghaug1998@gmail.com",
+  "maheboobdhone05@gmail.com",
+  "anantsahu21456@gmail.com",
+  "rohinirajole03@gmail.com",
+  "vishwadipbadale777@gmail.com"
+
+ 
+]
 
 const mailoption = {
-    from: "premrb2001@gmail.com",
-    to: "prem.biradar2001@mail.com",
-    subject: "hello student this mail is for testing purpose",
-    text: " please share your resume here ok,🥳 from .env",
-    html: `
+  from: process.env.EMAIL_USER,
+  to: recipients,
+  subject: "Hello Student - Test Mail",
+  html: `
     <!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <title>Email Template</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body style="margin:0; padding:0; background-color:#f4f4f4; font-family:Arial, sans-serif;">
+    <html>
+    <body style="font-family: Arial; background:#f4f4f4; padding:20px;">
+      <div style="background:#ffffff; padding:20px; border-radius:6px;">
+        
+        <h2>Ram Ram Sabko🙏 </h2>
 
-  <table align="center" width="100%" cellpadding="0" cellspacing="0" style="padding:20px;">
-    <tr>
-      <td align="center">
-        <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:6px; overflow:hidden;">
-          
-          <!-- Header -->
-          <tr>
-            <td style="background:#2f80ed; color:#ffffff; padding:20px; text-align:center;">
-              <h1 style="margin:0; font-size:24px;">Your Company Name</h1>
-            </td>
-          </tr>
+        <!-- IMAGE -->
+        <img src="cid:mailimage" 
+             style="width:100%; max-width:500px; border-radius:6px;" />
 
-          <!-- Body -->
-          <tr>
-            <td style="padding:30px; color:#333333;">
-              <h2 style="margin-top:0;">Hello mahboob,</h2>
-              <p style="line-height:1.6;">
-                We hope this message finds you well. This is a sample HTML email
-                template that you can use for announcements, notifications, or
-                general communication.
-              </p>
-              <p> your otp is ${generateotp}</p>
+        <p>This is a simple test email.</p>
+        <p>Or Batavo Sablog kaise ho... Sab Kuch Theek chal raha hai na</p>
 
-              <p style="line-height:1.6;">
-                You can customize this content, change colors, or add more sections
-                as needed.
-              </p>
+        <!-- LINK -->
+        <a href="https://www.instagram.com/andhadoon?igsh=MXBhMmtmbGhhMGV1aQ==" 
+           style="display:inline-block; margin-top:10px; padding:10px 15px;
+                  background:#2f80ed; color:white; text-decoration:none;
+                  border-radius:4px;">
+          Visit Website
+        </a>
 
-              <!-- Button -->
-              <table cellpadding="0" cellspacing="0" style="margin:20px 0;">
-                <tr>
-                  <td style="background:#2f80ed; padding:12px 20px; border-radius:4px;">
-                    <a href="{{ButtonLink}}" style="color:#ffffff; text-decoration:none; font-weight:bold;">
-                      Call to Action
-                    </a>
-                  </td>
-                </tr>
-              </table>
+        <p style="margin-top:20px;">Regards,<br><b>Prem</b></p>
 
-              <p style="line-height:1.6;">
-                If you have any questions, feel free to reply to this email.
-              </p>
+      </div>
+    </body>
+    </html>
+  `,
 
-              <p>
-                Best regards,<br>
-                <strong>Your Name</strong><br>
-                Your Position
-              </p>
-            </td>
-          </tr>
-
-          <!-- Footer -->
-          <tr>
-            <td style="background:#f0f0f0; padding:15px; text-align:center; font-size:12px; color:#777777;">
-              © 2026 Your Company. All rights reserved.<br>
-              <a href="{{UnsubscribeLink}}" style="color:#777777;">Unsubscribe</a>
-            </td>
-          </tr>
-
-        </table>
-      </td>
-    </tr>
-  </table>
-
-</body>
-</html>
-
-    
-    `
+ 
+  attachments: [
+    {
+      filename: "maharaj.jpg",
+      path: path.resolve("../public/assets/maharaj.jpg"),
+      cid: "mailimage"   // same as src="cid:mailimage"
+    },
+     {
+      filename: "PremKaResume.pdf",
+      path: path.resolve("../public/assets/premresume.pdf")  
+    }
+  ]
 }
 
-transporter.sendMail(mailoption, (err) => {
-    if (err) {
-        console.log("getting error while try to send mail", err)
-    } else {
-        console.log("congrulation mail sent sucessfully ✅✅✅🥳🥳🥳🥳😎😎😎")
-    }
-
+transporter.sendMail(mailoption, (err, info) => {
+  if (err) {
+    console.log("❌ Error while sending mail", err)
+  } else {
+    console.log("✅ Mail sent successfully")
+    console.log(info.response)
+  }
 })
-
